@@ -18,6 +18,12 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+    'football' => [
+        'base_url'  => env('FOOTBALL_API_BASE_URL', 'https://api.football-data.org/v4'),
+        'token'     => env('FOOTBALL_API_TOKEN'),
+        'cache_ttl' => env('FOOTBALL_CACHE_TTL', 300)
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],
