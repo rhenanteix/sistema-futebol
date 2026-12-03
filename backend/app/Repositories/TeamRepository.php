@@ -28,4 +28,9 @@ class TeamRepository
             ->limit($limit)
             ->get();
     }
+
+    public function findOrFail(int $id): Team
+    {
+        return Team::findOrFail($id);
+    }
 }

@@ -27,7 +27,6 @@ class ChampionshipSyncService
                 'name'           => $item['name'],
                 'country'        => data_get($item, 'area.name'),
                 'emblem_url'     => $item['emblem'] ?? null,
-                'last_synced_at' => now(),
             ]);
             $count++;
         }

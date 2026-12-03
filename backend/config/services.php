@@ -21,7 +21,10 @@ return [
     'football' => [
         'base_url'  => env('FOOTBALL_API_BASE_URL', 'https://api.football-data.org/v4'),
         'token'     => env('FOOTBALL_API_TOKEN'),
-        'cache_ttl' => env('FOOTBALL_CACHE_TTL', 300)
+        'cache_ttl' => (int) env('FOOTBALL_CACHE_TTL', 300),
+        'championships_cache_ttl' => (int) env('FOOTBALL_CHAMPIONSHIPS_CACHE_TTL', 86400),
+        'failure_backoff' => (int) env('FOOTBALL_FAILURE_BACKOFF', 60),
+        
     ],
 
     'resend' => [
