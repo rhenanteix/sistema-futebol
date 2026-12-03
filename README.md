@@ -97,6 +97,12 @@ Os testes usam `Http::fake()` e `Http::preventStrayRequests()`: nenhuma chamada 
 - **Mata-mata:** partidas com times ainda indefinidos são ignoradas até a API informá-los.
 - **Fuso:** o fuso de exibição é fixo (`America/Sao_Paulo`), como pede o desafio.
 
+
+## Em validação
+
+- Encontrei um erro nos testes passando no || Tests\Unit\FootballApiClientTest > maps server error to unavailable
+
+
 ## Documentos para pesquisas
 
 -- https://stackoverflow.com/questions/37971961/docker-error-bind-address-already-in-use
