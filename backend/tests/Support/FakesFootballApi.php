@@ -11,7 +11,7 @@ trait FakesFootballApi
 
     protected function fakeFootballApi(): void
     {
-        Http::preventStrayRequests();
+        Http::preventStrayRequests(); // qualquer chamada real falha o teste
 
         Http::fake(function (Request $request) {
             if ($this->apiDown) {
@@ -24,7 +24,6 @@ trait FakesFootballApi
                 str_ends_with($path, '/competitions/BSA/matches') => Http::response(['matches' => $this->sampleMatches()]),
                 str_ends_with($path, '/competitions')             => Http::response(['competitions' => $this->sampleCompetitions()]),
                 default                                           => Http::response(['message' => 'not found'], 404),
- 
             };
         });
     }
@@ -37,7 +36,7 @@ trait FakesFootballApi
         ];
     }
 
-    private function sampleMatchs(): array
+    private function sampleMatches(): array
     {
         $fla = $this->team(1, 'CR Flamengo', 'FLA');
         $gre = $this->team(2, 'Grêmio FBPA', 'GRE');
@@ -46,7 +45,7 @@ trait FakesFootballApi
         $acg = $this->team(5, 'Atlético Goianiense', 'ACG');
         $tbd = ['id' => null, 'name' => null];
 
-        $past   = '2026-03-01T00:30:00Z';
+        $past   = '2026-03-01T00:30:00Z'; // 21:30 de 28/02 em São Paulo
         $in3    = now()->addDays(3)->utc()->format('Y-m-d\TH:i:s\Z');
         $in5    = now()->addDays(5)->utc()->format('Y-m-d\TH:i:s\Z');
 
@@ -57,14 +56,13 @@ trait FakesFootballApi
             $this->fixture(104, $cam, $acg, 'CANCELLED', $past),
             $this->fixture(105, $fla, $cam, 'TIMED', $in3),
             $this->fixture(106, $pal, $gre, 'SCHEDULED', $in5),
-            $this->fixture(107, $tbd, $fla, 'TIMED', $in5),
+            $this->fixture(107, $tbd, $fla, 'TIMED', $in5), // times indefinidos: deve ser ignorada
         ];
     }
 
-    private function team(int $id, string $name, string $tla ) : array
+    private function team(int $id, string $name, string $tla): array
     {
         return ['id' => $id, 'name' => $name, 'shortName' => $name, 'tla' => $tla, 'crest' => null];
-
     }
 
     private function fixture(int $id, array $home, array $away, string $status, string $utcDate, ?int $h = null, ?int $a = null): array

@@ -17,7 +17,7 @@ class ChampionshipApiTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->FakesFootballApi();
+        $this->fakeFootballApi();
     }
 
     private function bsaId(): int
@@ -40,15 +40,16 @@ class ChampionshipApiTest extends TestCase
     {
         $id = $this->bsaId();
 
+        // Existem adiada, em andamento e cancelada no fixture: nenhuma pode aparecer
         $this->getJson("/api/championships/{$id}/results")
             ->assertOk()
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.status', 'FINISHED')
             ->assertJsonPath('data.0.score.home', 2)
             ->assertJsonPath('data.0.score.away', 1);
-    } 
+    }
 
-     public function test_fixtures_only_include_future_matches_in_chronological_order(): void
+    public function test_fixtures_only_include_future_matches_in_chronological_order(): void
     {
         $id = $this->bsaId();
 

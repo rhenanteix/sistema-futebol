@@ -18,10 +18,10 @@ class FootballApiClientTest extends TestCase
             app(FootballApiClient::class)->competitions();
             $this->fail('Deveria lançar FootballApiException');
         } catch (FootballApiException $e) {
-            $this->aseertSame(429, $e->status);
+            $this->assertSame(429, $e->status);
         }
 
-        Http::assetSentCount(1);
+        Http::assertSentCount(1);
     }
 
     public function test_maps_server_error_to_unavailable(): void
