@@ -29,7 +29,7 @@ class FootballApiClientTest extends TestCase
         Http::fake(['*' => Http::response([], 500)]);
 
         $this->expectException(FootballApiException::class);
-        $this->expectExceptionMessage('Indisponível');
+        $this->expectExceptionMessage('indisponível');
 
         app(FootballApiClient::class)->competitions();
     }
